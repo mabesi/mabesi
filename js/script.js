@@ -544,7 +544,8 @@ function renderFeaturedProjects() {
 
     // Get the grid container
     const grid = document.getElementById('featured-projects-grid');
-    const viewAllCard = grid.querySelector('a[href="https://apps.mabesi.dev"]');
+    const viewAllCard = grid.querySelector('#view-all-card');
+
 
     // Remove only project cards (not the "View All" link)
     const existingCards = grid.querySelectorAll('.project-card');
