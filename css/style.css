@@ -276,56 +276,6 @@ body {
 }
 
 /* Category surfaces and accents */
-.project-card[data-category="finance"] {
-    --cat: #3B3324;
-    --cat-accent: #FBBF24;
-}
-
-.project-card[data-category="utilities"] {
-    --cat: #24344B;
-    --cat-accent: #60A5FA;
-}
-
-.project-card[data-category="productivity"] {
-    --cat: #1E3B3B;
-    --cat-accent: #2DD4BF;
-}
-
-.project-card[data-category="education"] {
-    --cat: #332D4A;
-    --cat-accent: #C084FC;
-}
-
-.project-card[data-category="ai"] {
-    --cat: #1B333E;
-    --cat-accent: #22D3EE;
-}
-
-.project-card[data-category="tools"] {
-    --cat: #273C2A;
-    --cat-accent: #A3E635;
-}
-
-.project-card[data-category="health"] {
-    --cat: #3F2A35;
-    --cat-accent: #FB7185;
-}
-
-.project-card[data-category="games"] {
-    --cat: #2E2B46;
-    --cat-accent: #A78BFA;
-}
-
-.project-card[data-category="blockchain"] {
-    --cat: #3A2B2A;
-    --cat-accent: #C0846B;
-}
-
-.project-card[data-category="library"] {
-    --cat: #3A2742;
-    --cat-accent: #E879F9;
-}
-
 /* Flags used in the language switcher */
 .lang-flag svg {
     display: block;

@@ -400,19 +400,7 @@ updateFloatingMenu();
 // --- PROJECTS API INTEGRATION ---
 
 // Category icons — mesmo conjunto usado em apps.mabesi.dev
-const categoryIcons = {
-    finance: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" opacity=".2"/><path d="M12 6.5v11M14.4 9.3c-.5-.8-1.4-1.3-2.4-1.3-1.4 0-2.5.8-2.5 2s1.1 1.8 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.5-2.4-1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-    utilities: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 3v5M15 3v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 8h11v2.6a5.5 5.5 0 0 1-11 0V8z" fill="currentColor"/><path d="M12 16.2V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    productivity: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 16.5 9.5 11l3.5 3.5L20 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7.5h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    ai: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3.2l1.7 4.6 4.6 1.7-4.6 1.7L12 15.8l-1.7-4.6L5.7 9.5l4.6-1.7L12 3.2z" fill="currentColor"/><path d="M18.6 14.6l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z" fill="currentColor" opacity=".75"/></svg>',
-    education: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 5.4c1.8-1 4-1.1 8 .1v13c-4-1.2-6.2-1.1-8-.1V5.4z" fill="currentColor"/><path d="M20 5.4c-1.8-1-4-1.1-8 .1v13c4-1.2 6.2-1.1 8-.1V5.4z" fill="currentColor" opacity=".6"/></svg>',
-    tools: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 7h10M18.5 7H20M4 12h4M12 12h8M4 17h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="currentColor"/><circle cx="10" cy="12" r="2.2" fill="currentColor"/><circle cx="18" cy="17" r="2.2" fill="currentColor"/></svg>',
-    health: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 20.6 4.9 13.8A4.8 4.8 0 0 1 11.7 7l.3.3.3-.3a4.8 4.8 0 0 1 6.8 6.8L12 20.6z" fill="currentColor"/><path d="M6.4 12.4h2.9l1.1-2.2 2.1 4.2 1.2-2h3.9" fill="none" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>',
-    games: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="8" width="20" height="9.5" rx="4.7" fill="currentColor" opacity=".9"/><path d="M7 10.6v3.2M5.4 12.2h3.2" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.4" cy="11.2" r="1.15" fill="#0F172A"/><circle cx="18.4" cy="13.6" r="1.15" fill="#0F172A"/></svg>',
-    blockchain: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3l7.5 4.3v8.4L12 20l-7.5-4.3V7.3L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 3v8.4l7.5 4.3M12 11.4 4.5 15.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-    library: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.5" y="6" width="3.2" height="13" rx="1" fill="currentColor"/><rect x="8.4" y="4" width="3.2" height="15" rx="1" fill="currentColor" opacity=".8"/><rect x="13.3" y="7" width="3.2" height="12" rx="1" fill="currentColor" opacity=".6"/><path d="M18.4 8.6l2.2 10.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></svg>',
-    default: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/></svg>'
-};
+const DEFAULT_CATEGORY_ICON = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/></svg>';
 
 // Link icons — SVG no lugar dos PNGs
 const linkIcons = {
@@ -448,9 +436,11 @@ function getLinkIcon(linkType) {
 function createProjectCard(project, linkPatterns, categories, currentLang) {
     const description = project.description[currentLang] || project.description.pt || project.description.en;
 
-    const category = categories[project.categoryId];
-    const categoryName = category ? (category.name[currentLang] || category.name.pt) : 'Projeto';
-    const categoryIcon = categoryIcons[project.categoryId] || categoryIcons.default;
+    const category = categories[project.categoryId] || {};
+    const categoryName = category.name ? (category.name[currentLang] || category.name.pt) : 'Projeto';
+    const categoryIcon = category.icon || DEFAULT_CATEGORY_ICON;
+    const surface = category.surface || '#2C3749';
+    const accent = category.accent || '#94A3B8';
 
     // Build all available links
     const links = {};
@@ -481,7 +471,7 @@ function createProjectCard(project, linkPatterns, categories, currentLang) {
         : project.name;
 
     return `
-        <article class="project-card" data-category="${project.categoryId}">
+        <article class="project-card" data-category="${project.categoryId}" style="--cat:${surface};--cat-accent:${accent}">
             <div class="project-card__head">
                 <span class="project-card__label">${project.image || project.name}</span>
                 <span class="project-card__cat">${categoryIcon}<span>${categoryName}</span></span>
