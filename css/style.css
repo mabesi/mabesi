@@ -323,7 +323,14 @@ body {
 
 @media (min-width: 1280px) {
     :where(.content-container) {
-        max-width: min(1200px, calc(100vw - 360px));
+        max-width: min(1200px, calc(100vw - 350px));
+    }
+}
+
+/* 4 cards por linha só a partir de 1440px */
+@media (min-width: 1440px) {
+    #featured-projects-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
