@@ -242,6 +242,16 @@ function changeLanguage(lang) {
     if (projectsError) projectsError.textContent = translations[lang].projects_error;
 
     syncRailTitles();
+    syncCrossSiteLanguage();
+}
+
+// localStorage não cruza subdomínios: leva o idioma atual para apps.mabesi.dev
+function syncCrossSiteLanguage() {
+    document.querySelectorAll('a[href^="https://apps.mabesi.dev"]').forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set('lang', currentLang);
+        link.href = url.toString();
+    });
 }
 
 // No rail compacto o rótulo fica oculto; o title mantém a dica no hover
