@@ -1,7 +1,6 @@
 // --- MULTILINGUAL SUPPORT ---
 const translations = {
     pt: {
-        header_title: "PLÍNIO MABESI | DEV PORTFOLIO",
         doc_title: "Plínio Mabesi — Blockchain & Web3 Full-Stack Developer",
         nav_contact: "CONTATO",
         menu_home: "INÍCIO",
@@ -11,12 +10,10 @@ const translations = {
         menu_projects: "PROJETOS",
         menu_events: "EVENTOS",
         menu_contact: "CONTATO",
-        status_active: "[STATUS: DISPONÍVEL]",
         role_title: "Blockchain & Web3 Full-Stack Developer",
         about_title: "Sobre mim",
         about_text_1: "Desenvolvedor Full-Stack especializado em Blockchain e Web3. Uno smart contracts, dApps e automações on-chain a interfaces web e mobile em React e TypeScript, passando por APIs, Firebase e fluxos assistidos por IA. Meu trabalho vai do contrato Solidity testado com Hardhat à aplicação que o coloca em uso.",
         about_text_2: "O portfólio reúne desde bibliotecas e ferramentas para desenvolvedores — como o Controllex e o Kit Skill, de skills para agentes de código — até produtos Web3 completos, como o Cerberus, de automação em DEX, publicados em apps.mabesi.dev. Cada projeto é aberto, documentado e entregue com testes e evidência de funcionamento.",
-        btn_view_projects: "VER PROJETOS",
         skills_title: "Competências Técnicas",
         skill_blockchain: "Blockchain & Smart Contracts",
         skill_web3: "Desenvolvimento Web3",
@@ -55,11 +52,6 @@ const translations = {
         edu_3_desc: "Fundamentos de ciência da computação, desenvolvimento de sistemas e administração.",
         cert_title: "Certificações / Cursos de Extensão",
         projects_title: "Projetos em Destaque",
-        proj_cerberus_desc: "Plataforma SaaS educacional para automação de operações em DEX. Web2 + Web3, autenticação segura e monitoramento de mercado.",
-        proj_mysplit_desc: "App de divisão de despesas compartilhadas. Lógica de tempo real com Firebase, autenticação e estrutura completa.",
-        proj_rcomp_desc: "Biblioteca abrangente de componentes React de alta qualidade, personalizáveis e acessíveis, desenvolvida para acelerar o desenvolvimento de aplicações web modernas.",
-        proj_geana_desc: "Sistema de Análise de Sinais Eletrônicos. Interfaces para filtragem, análise e relatório de dados de radar.",
-        proj_rdsim_desc: "Simulador de Painel de Controle de Rádio e Data Link. Componentes interativos para treinamento operacional.",
         proj_view_all: "VER TODOS OS PROJETOS",
         proj_view_all_desc: "Acesse o portfólio completo em apps.mabesi.dev",
         events_title: "Participação em Eventos",
@@ -78,7 +70,6 @@ const translations = {
         form_processing: "PROCESSANDO..."
     },
     en: {
-        header_title: "PLÍNIO MABESI | DEV PORTFOLIO",
         doc_title: "Plínio Mabesi — Blockchain & Web3 Full-Stack Developer",
         nav_contact: "CONTACT",
         menu_home: "HOME",
@@ -88,12 +79,10 @@ const translations = {
         menu_projects: "PROJECTS",
         menu_events: "EVENTS",
         menu_contact: "CONTACT",
-        status_active: "[STATUS: OPEN TO WORK]",
         role_title: "Blockchain & Web3 Full-Stack Developer",
         about_title: "About Me",
         about_text_1: "Full-Stack developer focused on Blockchain and Web3. I combine smart contracts, dApps, and on-chain automation with web and mobile interfaces in React and TypeScript, plus APIs, Firebase, and AI-assisted workflows. My work spans from a Solidity contract tested with Hardhat to the application that puts it to use.",
         about_text_2: "The portfolio ranges from developer libraries and tools — such as Controllex and Kit Skill, a set of skills for coding agents — to complete Web3 products like Cerberus, a DEX automation platform, all published at apps.mabesi.dev. Every project is open, documented, and shipped with tests and evidence that it works.",
-        btn_view_projects: "VIEW PROJECTS",
         skills_title: "Technical Skills",
         skill_blockchain: "Blockchain & Smart Contracts",
         skill_web3: "Web3 Development",
@@ -132,11 +121,6 @@ const translations = {
         edu_3_desc: "Fundamentals of computer science, systems development, and administration.",
         cert_title: "Certifications / Extension Courses",
         projects_title: "Featured Projects",
-        proj_cerberus_desc: "Educational SaaS platform for DEX operation automation. Web2 + Web3, secure authentication, and market monitoring.",
-        proj_mysplit_desc: "Shared expense splitting app. Real-time logic using Firebase, authentication, and complete structure.",
-        proj_rcomp_desc: "Biblioteca completa de componentes React de alta calidad, personalizables y accesibles, diseñada para acelerar el desarrollo de aplicaciones web modernas.",
-        proj_geana_desc: "Electronic Signal Analysis System. Interfaces for filtering, analyzing, and reporting radar data.",
-        proj_rdsim_desc: "Radio Control Panel & Data Link Simulator. Interactive components for operational training.",
         proj_view_all: "VIEW ALL PROJECTS",
         proj_view_all_desc: "Access the complete portfolio at apps.mabesi.dev",
         events_title: "Events Participation",
@@ -155,7 +139,6 @@ const translations = {
         form_processing: "PROCESSING..."
     },
     es: {
-        header_title: "PLÍNIO MABESI | DEV PORTFOLIO",
         doc_title: "Plínio Mabesi — Desarrollador Full-Stack Blockchain & Web3",
         nav_contact: "CONTACTO",
         menu_home: "INICIO",
@@ -165,12 +148,10 @@ const translations = {
         menu_projects: "PROYECTOS",
         menu_events: "EVENTOS",
         menu_contact: "CONTACTO",
-        status_active: "[STATUS: DISPONIBLE]",
         role_title: "Desarrollador Full-Stack Blockchain & Web3",
         about_title: "Sobre mí",
         about_text_1: "Desarrollador Full-Stack especializado en Blockchain y Web3. Combino smart contracts, dApps y automatizaciones on-chain con interfaces web y mobile en React y TypeScript, además de APIs, Firebase y flujos asistidos por IA. Mi trabajo va del contrato Solidity probado con Hardhat a la aplicación que lo pone en uso.",
         about_text_2: "El portafolio reúne desde bibliotecas y herramientas para desarrolladores —como Controllex y Kit Skill, un conjunto de skills para agentes de código— hasta productos Web3 completos, como Cerberus, de automatización en DEX, publicados en apps.mabesi.dev. Cada proyecto es abierto, documentado y entregado con pruebas y evidencia de funcionamiento.",
-        btn_view_projects: "VER PROYECTOS",
         skills_title: "Competencias Técnicas",
         skill_blockchain: "Blockchain & Smart Contracts",
         skill_web3: "Desarrollo Web3",
@@ -209,11 +190,6 @@ const translations = {
         edu_3_desc: "Fundamentos de ciencias de la computación, desarrollo de sistemas y administración.",
         cert_title: "Certificaciones / Cursos de Extensión",
         projects_title: "Proyectos Destacados",
-        proj_cerberus_desc: "Plataforma SaaS educativa para la automatización de operaciones en DEX. Web2 + Web3, autenticación segura y monitoreo de mercado.",
-        proj_mysplit_desc: "App para dividir gastos compartidos. Lógica en tiempo real con Firebase, autenticación y estructura completa.",
-        proj_rcomp_desc: "Biblioteca completa de componentes React de alta calidad, personalizables y accesibles, diseñada para acelerar el desarrollo de aplicaciones web modernas.",
-        proj_geana_desc: "Sistema de Análisis de Señales Electrónicas. Interfaces para filtrado, análisis y reporte de datos de radar.",
-        proj_rdsim_desc: "Simulador de Panel de Control de Radio y Data Link. Componentes interactivos para entrenamiento operativo.",
         proj_view_all: "VER TODOS LOS PROYECTOS",
         proj_view_all_desc: "Accede al portafolio completo en apps.mabesi.dev",
         events_title: "Participación en Eventos",
@@ -284,6 +260,13 @@ function updateLanguageButtons(lang) {
 
 // Load saved language or default to PT
 document.addEventListener('DOMContentLoaded', () => {
+    // Botões de idioma: listeners em vez de onclick inline
+    document.querySelectorAll('[id^="lang-"]').forEach(button => {
+        button.addEventListener('click', () => {
+            changeLanguage(button.id.replace('lang-', ''));
+        });
+    });
+
     let savedLang = 'pt';
     try {
         savedLang = localStorage.getItem(LANG_STORAGE_KEY) || localStorage.getItem('preferredLang') || 'pt';
@@ -363,9 +346,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         const headerHeight = document.querySelector('header').offsetHeight;
 
         if (targetElement) {
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             window.scrollTo({
                 top: targetElement.offsetTop - headerHeight - 30,
-                behavior: 'smooth'
+                behavior: reduceMotion ? 'auto' : 'smooth'
             });
         }
     });
