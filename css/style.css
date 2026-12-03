@@ -26,9 +26,13 @@ body {
 
 /* Contêiner de Conteúdo Central */
 .content-container {
-    max-width: 1200px;
     width: 95%;
     margin: 0 auto;
+}
+
+/* max-width em :where() para não vencer utilitários como max-w-4xl / max-w-2xl */
+:where(.content-container) {
+    max-width: 1200px;
 }
 
 /* Card Principal/Componente */
@@ -295,6 +299,11 @@ body {
     --cat-accent: #C084FC;
 }
 
+.project-card[data-category="ai"] {
+    --cat: #1B333E;
+    --cat-accent: #22D3EE;
+}
+
 .project-card[data-category="tools"] {
     --cat: #273C2A;
     --cat-accent: #A3E635;
@@ -336,7 +345,7 @@ body {
 
 /* Gutter à direita: o menu flutuante (162px) deixa de cobrir o conteúdo */
 @media (min-width: 1280px) {
-    .content-container {
+    :where(.content-container) {
         max-width: min(1200px, calc(100vw - 360px));
     }
 }
