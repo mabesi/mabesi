@@ -498,7 +498,7 @@ async function loadFeaturedProjects() {
         projectsData = data;
 
         // Filter only featured projects and limit to first 5
-        const featuredProjects = data.projects.filter(p => p.featured).slice(0, 5);
+        const featuredProjects = data.projects.filter(p => p.featured).slice(0, 7);
 
         if (featuredProjects.length === 0) {
             console.warn('No featured projects found');
@@ -530,7 +530,7 @@ function showProjectsError() {
 function renderFeaturedProjects() {
     if (!projectsData) return;
 
-    const featuredProjects = projectsData.projects.filter(p => p.featured).slice(0, 5);
+    const featuredProjects = projectsData.projects.filter(p => p.featured).slice(0, 7);
 
     // Get the grid container
     const grid = document.getElementById('featured-projects-grid');
