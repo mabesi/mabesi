@@ -240,6 +240,16 @@ function changeLanguage(lang) {
 
     const projectsError = document.getElementById('projects-error');
     if (projectsError) projectsError.textContent = translations[lang].projects_error;
+
+    syncRailTitles();
+}
+
+// No rail compacto o rótulo fica oculto; o title mantém a dica no hover
+function syncRailTitles() {
+    document.querySelectorAll('#floating-menu .floating-menu-item').forEach(link => {
+        const label = link.querySelector('span');
+        if (label) link.title = label.textContent;
+    });
 }
 
 // Update language buttons visual state
