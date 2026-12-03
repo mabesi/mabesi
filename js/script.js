@@ -264,30 +264,32 @@ updateFloatingMenu();
 
 // --- PROJECTS API INTEGRATION ---
 
-// Category gradient mapping (subtle gradients with increased contrast)
-const categoryGradients = {
-    'finance': 'linear-gradient(135deg, #b45309 0%, #fbbf24 100%)',      // 💰 Amarelo/Laranja
-    'utilities': 'linear-gradient(135deg, #1e40af 0%, #60a5fa 100%)',    // 🎖️ Azul
-    'productivity': 'linear-gradient(135deg, #059669 0%, #34d399 100%)', // 🚀 Verde claro
-    'education': 'linear-gradient(135deg, #9333ea 0%, #c084fc 100%)',    // 📚 Roxo claro
-    'tools': 'linear-gradient(135deg, #16a34a 0%, #22c55e 100%)',        // 🔧 Verde escuro
-    'health': 'linear-gradient(135deg, #db2777 0%, #f472b6 100%)',       // 💊 Rosa escuro
-    'games': 'linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%)',        // 🎮 Roxo
-    'blockchain': 'linear-gradient(135deg, #501b1b 0%, #9b6767 100%)',   // 🔗 Marrom/Terra
-    'library': 'linear-gradient(135deg, #be185d 0%, #ec4899 100%)'      // 📦 Rosa
+// Category icons — mesmo conjunto usado em apps.mabesi.dev
+const categoryIcons = {
+    finance: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" opacity=".2"/><path d="M12 6.5v11M14.4 9.3c-.5-.8-1.4-1.3-2.4-1.3-1.4 0-2.5.8-2.5 2s1.1 1.8 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.5-2.4-1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    utilities: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 3v5M15 3v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 8h11v2.6a5.5 5.5 0 0 1-11 0V8z" fill="currentColor"/><path d="M12 16.2V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    productivity: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 16.5 9.5 11l3.5 3.5L20 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7.5h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    education: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 5.4c1.8-1 4-1.1 8 .1v13c-4-1.2-6.2-1.1-8-.1V5.4z" fill="currentColor"/><path d="M20 5.4c-1.8-1-4-1.1-8 .1v13c4-1.2 6.2-1.1 8-.1V5.4z" fill="currentColor" opacity=".6"/></svg>',
+    tools: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 7h10M18.5 7H20M4 12h4M12 12h8M4 17h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="currentColor"/><circle cx="10" cy="12" r="2.2" fill="currentColor"/><circle cx="18" cy="17" r="2.2" fill="currentColor"/></svg>',
+    health: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 20.6 4.9 13.8A4.8 4.8 0 0 1 11.7 7l.3.3.3-.3a4.8 4.8 0 0 1 6.8 6.8L12 20.6z" fill="currentColor"/><path d="M6.4 12.4h2.9l1.1-2.2 2.1 4.2 1.2-2h3.9" fill="none" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>',
+    games: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="8" width="20" height="9.5" rx="4.7" fill="currentColor" opacity=".9"/><path d="M7 10.6v3.2M5.4 12.2h3.2" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.4" cy="11.2" r="1.15" fill="#0F172A"/><circle cx="18.4" cy="13.6" r="1.15" fill="#0F172A"/></svg>',
+    blockchain: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3l7.5 4.3v8.4L12 20l-7.5-4.3V7.3L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 3v8.4l7.5 4.3M12 11.4 4.5 15.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    library: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.5" y="6" width="3.2" height="13" rx="1" fill="currentColor"/><rect x="8.4" y="4" width="3.2" height="15" rx="1" fill="currentColor" opacity=".8"/><rect x="13.3" y="7" width="3.2" height="12" rx="1" fill="currentColor" opacity=".6"/><path d="M18.4 8.6l2.2 10.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></svg>',
+    default: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/></svg>'
 };
 
-// Category solid colors for text highlights
-const categoryColors = {
-    'finance': '#fbbf24',      // 💰 Amarelo/Laranja
-    'utilities': '#60a5fa',    // 🎖️ Azul
-    'productivity': '#34d399', // 🚀 Verde claro
-    'education': '#c084fc',    // 📚 Roxo claro
-    'tools': '#22c55e',        // 🔧 Verde escuro
-    'health': '#f472b6',       // 💊 Rosa escuro
-    'games': '#a78bfa',        // 🎮 Roxo
-    'blockchain': '#9b6767',   // 🔗 Marrom/Terra
-    'library': '#ec4899'       // 📦 Rosa
+// Link icons — SVG no lugar dos PNGs
+const linkIcons = {
+    github: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>',
+    website: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm1 16.057v-3.057h2.994c-.059 1.143-.212 2.24-.456 3.279-.823-.12-1.674-.188-2.538-.222zm1.957 2.162c-.499 1.33-1.159 2.497-1.957 3.456v-3.62c.666.028 1.319.081 1.957.164zm-1.957-7.219v-3.015c.868-.034 1.721-.103 2.548-.224.238 1.027.389 2.111.446 3.239h-2.994zm0-5.014v-3.661c.806.969 1.471 2.15 1.971 3.496-.642.084-1.3.137-1.971.165zm2.703-3.267c1.237.496 2.354 1.228 3.29 2.146-.642.234-1.311.442-2.019.607-.344-.992-.775-1.91-1.271-2.753zm-7.241 13.56c-.244-1.039-.398-2.136-.456-3.279h2.994v3.057c-.865.034-1.714.102-2.538.222zm2.538 1.776v3.62c-.798-.959-1.458-2.126-1.957-3.456.638-.083 1.291-.136 1.957-.164zm-2.994-7.055c.057-1.128.207-2.212.446-3.239.827.121 1.68.19 2.548.224v3.015h-2.994zm1.024-5.179c.5-1.346 1.165-2.527 1.97-3.496v3.661c-.671-.028-1.329-.081-1.97-.165zm-2.005-.35c-.708-.165-1.377-.373-2.018-.607.937-.918 2.053-1.65 3.29-2.146-.496.844-.927 1.762-1.272 2.753zm-.549 1.918c-.264 1.151-.434 2.36-.492 3.611h-3.933c.165-1.658.739-3.197 1.617-4.518.88.361 1.816.67 2.808.907zm.009 9.262c-.988.236-1.92.542-2.797.9-.89-1.328-1.471-2.879-1.637-4.551h3.934c.058 1.265.231 2.488.5 3.651zm.553 1.917c.342.976.768 1.881 1.257 2.712-1.223-.49-2.326-1.211-3.256-2.115.636-.229 1.299-.435 1.999-.597zm9.924 0c.7.163 1.362.367 1.999.597-.931.903-2.034 1.625-3.257 2.116.489-.832.915-1.737 1.258-2.713zm.553-1.917c.27-1.163.442-2.386.501-3.651h3.934c-.167 1.672-.748 3.223-1.638 4.551-.877-.358-1.81-.664-2.797-.9zm.501-5.651c-.058-1.251-.229-2.46-.492-3.611.992-.237 1.929-.546 2.809-.907.877 1.321 1.451 2.86 1.616 4.518h-3.933z"/></svg>',
+    npm: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#CB3837" d="M0 7.334v8h6.666v1.332H12v-1.332h12v-8H0zm6.666 6.664H5.334v-4H3.999v4H1.335V8.667h5.331v5.331zm4 0v1.336H8.001V8.667h5.334v5.332h-2.669v-.001zm12.001 0h-1.33v-4h-1.336v4h-1.335v-4h-1.33v4h-2.671V8.667h8.002v5.331zM10.665 10H12v2.667h-1.335V10z"/></svg>',
+    playstore: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#34A853" d="M3.609 1.814L13.792 12 3.609 22.186a1.966 1.966 0 01-.071-1.493V3.307c-.007-.522.154-1.032.428-1.493z"/><path fill="#FBBC04" d="M3.609 22.186L13.792 12l4.393 4.393-13.637 7.88a1.966 1.966 0 01-.939-.087z"/><path fill="#EA4335" d="M18.185 16.393l3.91-2.256c.538-.311.905-.885.905-1.537 0-.652-.367-1.226-.905-1.537l-3.91-2.256L13.792 12l4.393 4.393z"/><path fill="#4285F4" d="M3.609 1.814l13.637 7.88-4.454 2.306L3.609 1.814z"/></svg>',
+    appstore: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>'
+};
+
+const linkLabels = {
+    pt: { github: 'GitHub', npm: 'npm', website: 'Site', playstore: 'Play Store', appstore: 'App Store' },
+    en: { github: 'GitHub', npm: 'npm', website: 'Website', playstore: 'Play Store', appstore: 'App Store' }
 };
 
 // Build complete URL from link value and pattern
@@ -301,33 +303,17 @@ function buildLink(linkValue, patternKey, linkPatterns) {
     return linkPatterns[patternKey] + linkValue;
 }
 
-// Get icon markup for link type
 function getLinkIcon(linkType) {
-    const icons = {
-        'github': '<img src="img/github.png" alt="npm" class="w-6 h-6 opacity-70 hover:opacity-100 transition" />',
-        'website': '<img src="img/link.png" alt="npm" class="w-6 h-6 opacity-70 hover:opacity-100 transition" />',
-        'npm': '<img src="img/npm.png" alt="npm" class="w-6 h-6 opacity-70 hover:opacity-100 transition" />',
-        'playstore': '<svg class="w-5 h-5 opacity-70 hover:opacity-100 transition" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#34A853" d="M3.609 1.814L13.792 12 3.609 22.186a1.966 1.966 0 01-.071-1.493V3.307c-.007-.522.154-1.032.428-1.493z"/><path fill="#FBBC04" d="M3.609 22.186L13.792 12l4.393 4.393-13.637 7.88a1.966 1.966 0 01-.939-.087z"/><path fill="#EA4335" d="M18.185 16.393l3.91-2.256c.538-.311.905-.885.905-1.537 0-.652-.367-1.226-.905-1.537l-3.91-2.256L13.792 12l4.393 4.393z"/><path fill="#4285F4" d="M3.609 1.814l13.637 7.88-4.454 2.306L3.609 1.814z"/></svg>',
-        'appstore': '<svg class="w-5 h-5 opacity-70 hover:opacity-100 transition" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>'
-    };
-    return icons[linkType] || '';
-}
-
-// Get link class based on type
-function getLinkClass(linkType) {
-    return 'transform hover:scale-125 transition duration-300';
+    return linkIcons[linkType] || '';
 }
 
 // Create project card HTML
 function createProjectCard(project, linkPatterns, categories, currentLang) {
     const description = project.description[currentLang] || project.description.pt || project.description.en;
 
-    // Get category info from API
     const category = categories[project.categoryId];
     const categoryName = category ? (category.name[currentLang] || category.name.pt) : 'Projeto';
-    const categoryIcon = category ? category.icon : '📁';
-    const categoryGradient = categoryGradients[project.categoryId] || 'linear-gradient(135deg, #4b5563 0%, #6b7280 100%)';
-    const categoryColor = categoryColors[project.categoryId] || '#6B7280';
+    const categoryIcon = categoryIcons[project.categoryId] || categoryIcons.default;
 
     // Build all available links
     const links = {};
@@ -337,38 +323,38 @@ function createProjectCard(project, linkPatterns, categories, currentLang) {
         });
     }
 
-    // Create links HTML
+    // Same priority as apps.mabesi.dev: site, npm, Play Store, App Store, GitHub
+    const linkOrder = ['website', 'npm', 'playstore', 'appstore', 'github'];
+    const labels = linkLabels[currentLang] || linkLabels.pt;
     let linksHtml = '';
-    ['github', 'npm', 'website', 'playstore', 'appstore'].forEach(linkType => {
+    linkOrder.forEach(linkType => {
         if (links[linkType]) {
             linksHtml += `
                 <a href="${links[linkType]}" target="_blank" rel="noopener noreferrer"
-                    class="${getLinkClass(linkType)}">
+                    class="project-card__link" aria-label="${labels[linkType]}">
                     ${getLinkIcon(linkType)}
                 </a>
             `;
         }
     });
 
+    const primary = links.website || links.npm || links.playstore || links.appstore || links.github;
+    const title = primary
+        ? `<a href="${primary}" target="_blank" rel="noopener noreferrer">${project.name}</a>`
+        : project.name;
+
     return `
-        <div class="data-card group overflow-hidden">
-            <div class="h-48 relative overflow-hidden flex items-center justify-center" style="background-image: ${categoryGradient};">
-                <h3 class="text-4xl font-black text-white uppercase tracking-wider z-10 text-center px-4">${project.image || project.name}</h3>
-                <div class="absolute top-3 right-3 bg-black bg-opacity-90 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 backdrop-blur-sm">
-                    <span class="text-base">${categoryIcon}</span>
-                    <span>${categoryName}</span>
-                </div>
+        <article class="project-card" data-category="${project.categoryId}">
+            <div class="project-card__head">
+                <span class="project-card__label">${project.image || project.name}</span>
+                <span class="project-card__cat">${categoryIcon}<span>${categoryName}</span></span>
             </div>
-            <div class="p-6 bg-[#1a1d29]">
-                <h4 class="text-xl font-bold mb-3" style="color: ${categoryColor};">${project.name}</h4>
-                <p class="text-gray-400 text-sm mb-4 h-24 overflow-hidden leading-relaxed">
-                    ${description}
-                </p>
-                <div class="flex space-x-3 pt-2 border-t border-gray-700">
-                    ${linksHtml}
-                </div>
+            <div class="project-card__body">
+                <h3 class="project-card__title">${title}</h3>
+                <p class="project-card__desc">${description}</p>
+                <div class="project-card__links">${linksHtml}</div>
             </div>
-        </div>
+        </article>
     `;
 }
 
@@ -413,7 +399,7 @@ function renderFeaturedProjects() {
     const viewAllCard = grid.querySelector('a[href="https://apps.mabesi.dev"]');
 
     // Remove only project cards (not the "View All" link)
-    const existingCards = grid.querySelectorAll('.data-card:not(a)');
+    const existingCards = grid.querySelectorAll('.project-card');
     existingCards.forEach(card => card.remove());
 
     // Render each project card

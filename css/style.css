@@ -96,3 +96,226 @@ body {
     filter: grayscale(100%);
     opacity: 0.7;
 }
+
+/* ==========================================================================
+   Project cards — mesma linguagem visual de apps.mabesi.dev
+   ========================================================================== */
+@font-face {
+    font-family: 'Instrument Serif';
+    src: url('../fonts/instrument-serif-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --card-surface: #1E293B;
+    --card-text-cream: #F4EFE6;
+    --card-text-muted: #94A3B8;
+    --card-title: #fba74f;
+}
+
+.project-card {
+    --cat: #2C3749;
+    --cat-accent: #94A3B8;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--card-surface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+    .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.project-card__head {
+    height: 170px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.25rem;
+    text-align: center;
+    background-color: var(--cat);
+    background-image: radial-gradient(115% 125% at 100% 0%,
+        color-mix(in oklab, var(--cat-accent) 16%, transparent) 0%, transparent 60%);
+}
+
+.project-card__head::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cat-accent) 0%, transparent 88%);
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.project-card__label {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.62rem);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1.06;
+    color: var(--card-text-cream);
+    text-wrap: balance;
+}
+
+.project-card__cat {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    color: #E2E8F0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.project-card__cat svg {
+    width: 15px;
+    height: 15px;
+    color: var(--cat-accent);
+    flex: 0 0 auto;
+}
+
+.project-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.project-card__title {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.2;
+    color: var(--card-title);
+    margin: 0 0 0.4rem;
+}
+
+.project-card__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Whole card is clickable through the primary link */
+.project-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.project-card__desc {
+    flex: 1;
+    margin: 0 0 1.1rem;
+    color: var(--card-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.project-card__links {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-card__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(251, 167, 79, 0.1);
+    color: #F8FAFC;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.project-card__link:hover {
+    background: #fba74f;
+    transform: scale(1.08);
+}
+
+.project-card__link svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* Category surfaces and accents */
+.project-card[data-category="finance"] {
+    --cat: #3B3324;
+    --cat-accent: #FBBF24;
+}
+
+.project-card[data-category="utilities"] {
+    --cat: #24344B;
+    --cat-accent: #60A5FA;
+}
+
+.project-card[data-category="productivity"] {
+    --cat: #1E3B3B;
+    --cat-accent: #2DD4BF;
+}
+
+.project-card[data-category="education"] {
+    --cat: #332D4A;
+    --cat-accent: #C084FC;
+}
+
+.project-card[data-category="tools"] {
+    --cat: #273C2A;
+    --cat-accent: #A3E635;
+}
+
+.project-card[data-category="health"] {
+    --cat: #3F2A35;
+    --cat-accent: #FB7185;
+}
+
+.project-card[data-category="games"] {
+    --cat: #2E2B46;
+    --cat-accent: #A78BFA;
+}
+
+.project-card[data-category="blockchain"] {
+    --cat: #3A2B2A;
+    --cat-accent: #C0846B;
+}
+
+.project-card[data-category="library"] {
+    --cat: #3A2742;
+    --cat-accent: #E879F9;
+}
+
+/* Flags used in the language switcher */
+.lang-flag svg {
+    display: block;
+    width: 20px;
+    height: 15px;
+    border-radius: 2px;
+}
