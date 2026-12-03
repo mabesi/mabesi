@@ -123,15 +123,79 @@ const translations = {
         form_error: "Could not send right now. Try again or email mabesiapps@gmail.com.",
         projects_error: "Could not load the projects right now. See all of them at apps.mabesi.dev.",
         form_processing: "PROCESSING..."
+    },
+    es: {
+        header_title: "PLÍNIO MABESI | DEV PORTFOLIO",
+        doc_title: "Plínio Mabesi — Desarrollador Full-Stack Blockchain & Web3",
+        nav_contact: "CONTACTO",
+        menu_home: "INICIO",
+        menu_skills: "SKILLS",
+        menu_experience: "EXPERIENCIA",
+        menu_education: "FORMACIÓN",
+        menu_projects: "PROYECTOS",
+        menu_events: "EVENTOS",
+        menu_contact: "CONTACTO",
+        status_active: "[STATUS: DISPONIBLE]",
+        role_title: "Desarrollador Full-Stack Blockchain & Web3",
+        about_title: "Sobre mí",
+        about_text_1: "Desarrollador Full-Stack especializado en Blockchain y Web3, creando soluciones que combinan smart contracts, DApps, automatizaciones on-chain e integraciones Web2 + Web3. Experiencia práctica en proyectos personales y prototipos avanzados con contratos Solidity, aplicaciones React/Next, integración con carteras y arquitectura descentralizada.",
+        about_text_2: "Construyo smart contracts, dApps, APIs e interfaces de usuario usando Solidity, Hardhat, Node.js, React y flujos de trabajo asistidos por IA.",
+        btn_view_projects: "VER PROYECTOS",
+        skills_title: "Competencias Técnicas",
+        skill_blockchain: "Blockchain & Smart Contracts",
+        skill_web3: "Desarrollo Web3",
+        skill_fullstack: "Full-Stack JavaScript",
+        exp_title: "Experiencia Profesional",
+        exp_1_role: "Blockchain / Web3 Full-Stack Developer",
+        exp_1_company: "Self-Employed",
+        exp_1_desc: "Desarrollo independiente de proyectos blockchain personales y didácticos. Enfoque en contratos inteligentes Solidity, pruebas con Hardhat y desarrollo full-stack de dApps usando React y Next.js.",
+        exp_2_role: "Especialista en Comunicaciones de Datos",
+        exp_2_company: "Fuerza Aérea Brasileña - FAB",
+        exp_2_desc: "Operador de radio y sistemas de comunicación de voz y datos aerotransportados. Transmisión de datos y sistemas de telecomunicaciones.",
+        exp_3_role: "Administrador de Red",
+        exp_3_company: "Fuerza Aérea Brasileña - FAB",
+        exp_3_desc: "Administración de red, servidores Linux Debian virtualizados y soporte a estaciones de trabajo. Mantenimiento de sistemas PHP/MySQL.",
+        education_title: "Formación Académica y Certificaciones",
+        edu_1_course: "Especialización en Desarrollo Web",
+        edu_1_desc: "Enfoque en tecnologías web modernas, arquitectura de software y mejores prácticas de ingeniería.",
+        edu_2_course: "Tecnólogo en Gestión de TI",
+        edu_2_desc: "Gestión de sistemas de información, procesos de negocio e infraestructura de TI.",
+        edu_3_course: "Licenciatura en Sistemas de Información",
+        edu_3_desc: "Fundamentos de ciencias de la computación, desarrollo de sistemas y administración.",
+        cert_title: "Certificaciones / Cursos de Extensión",
+        projects_title: "Proyectos Destacados",
+        proj_cerberus_desc: "Plataforma SaaS educativa para la automatización de operaciones en DEX. Web2 + Web3, autenticación segura y monitoreo de mercado.",
+        proj_mysplit_desc: "App para dividir gastos compartidos. Lógica en tiempo real con Firebase, autenticación y estructura completa.",
+        proj_rcomp_desc: "Biblioteca completa de componentes React de alta calidad, personalizables y accesibles, diseñada para acelerar el desarrollo de aplicaciones web modernas.",
+        proj_geana_desc: "Sistema de Análisis de Señales Electrónicas. Interfaces para filtrado, análisis y reporte de datos de radar.",
+        proj_rdsim_desc: "Simulador de Panel de Control de Radio y Data Link. Componentes interactivos para entrenamiento operativo.",
+        proj_view_all: "VER TODOS LOS PROYECTOS",
+        proj_view_all_desc: "Accede al portafolio completo en apps.mabesi.dev",
+        events_title: "Participación en Eventos",
+        event_1_desc: "Tercera edición del mayor evento de blockchain y finanzas digitales de América Latina. Reunió a miles de participantes, empresas y ponentes para discutir Web3, tokenización, DeFi, NFTs, regulación e innovación en activos digitales.",
+        event_2_desc: "Edición ampliada del mayor encuentro Web3 de América Latina, reuniendo empresas, inversores, desarrolladores y reguladores. Aborda tokenización, IA aplicada a blockchain, finanzas digitales, seguridad, infraestructura Web3 y tendencias globales.",
+        event_3_desc: "Principal conferencia de Ethereum de América Latina. Incluye hackathon, talleres, charlas y actividades enfocadas en desarrolladores y builders del ecosistema EVM. Reúne profesionales, empresas y comunidad global de Ethereum.",
+        contact_title: "Ponte en Contacto",
+        contact_subtitle: "Completa el formulario para iniciar una conversación.",
+        form_name: "Nombre",
+        form_email: "Email",
+        form_message: "Mensaje",
+        form_submit: "ENVIAR MENSAJE",
+        form_success: "[SUCCESS] Mensaje enviado con éxito.",
+        form_error: "No fue posible enviar ahora. Inténtalo de nuevo o escribe a mabesiapps@gmail.com.",
+        projects_error: "No fue posible cargar los proyectos ahora. Míralos todos en apps.mabesi.dev.",
+        form_processing: "PROCESANDO..."
     }
 };
 
 let currentLang = 'pt';
 const LANG_STORAGE_KEY = 'mabesi-lang';
+const HTML_LANG = { pt: 'pt-BR', en: 'en', es: 'es' };
 
 function changeLanguage(lang) {
+    if (!translations[lang]) lang = 'pt';
     currentLang = lang;
-    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.documentElement.lang = HTML_LANG[lang] || lang;
     document.title = translations[lang].doc_title;
 
     document.querySelectorAll('[data-i18n]').forEach(element => {
@@ -159,38 +223,18 @@ function changeLanguage(lang) {
 
 // Update language buttons visual state
 function updateLanguageButtons(lang) {
-    const ptBtn = document.getElementById('lang-pt');
-    const enBtn = document.getElementById('lang-en');
+    ['pt', 'en', 'es'].forEach(code => {
+        const button = document.getElementById('lang-' + code);
+        if (!button) return;
 
-    if (ptBtn && enBtn) {
-        ptBtn.setAttribute('aria-pressed', String(lang === 'pt'));
-        enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+        const isActive = code === lang;
+        button.classList.toggle('text-white', isActive);
+        button.classList.toggle('text-text-muted', !isActive);
+        button.setAttribute('aria-pressed', String(isActive));
 
-        const ptFlag = ptBtn.querySelector('.lang-flag');
-        const enFlag = enBtn.querySelector('.lang-flag');
-
-        if (lang === 'pt') {
-            // PT active
-            ptBtn.classList.remove('text-text-muted');
-            ptBtn.classList.add('text-white');
-            ptFlag?.classList.remove('grayscale');
-
-            // EN inactive
-            enBtn.classList.remove('text-white');
-            enBtn.classList.add('text-text-muted');
-            enFlag?.classList.add('grayscale');
-        } else {
-            // EN active
-            enBtn.classList.remove('text-text-muted');
-            enBtn.classList.add('text-white');
-            enFlag?.classList.remove('grayscale');
-
-            // PT inactive
-            ptBtn.classList.remove('text-white');
-            ptBtn.classList.add('text-text-muted');
-            ptFlag?.classList.add('grayscale');
-        }
-    }
+        const flag = button.querySelector('.lang-flag');
+        if (flag) flag.classList.toggle('grayscale', !isActive);
+    });
 }
 
 // Load saved language or default to PT
@@ -341,7 +385,8 @@ const linkIcons = {
 
 const linkLabels = {
     pt: { github: 'GitHub', npm: 'npm', website: 'Site', playstore: 'Play Store', appstore: 'App Store' },
-    en: { github: 'GitHub', npm: 'npm', website: 'Website', playstore: 'Play Store', appstore: 'App Store' }
+    en: { github: 'GitHub', npm: 'npm', website: 'Website', playstore: 'Play Store', appstore: 'App Store' },
+    es: { github: 'GitHub', npm: 'npm', website: 'Sitio', playstore: 'Play Store', appstore: 'App Store' }
 };
 
 // Build complete URL from link value and pattern

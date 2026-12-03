@@ -1,0 +1,12 @@
+# Ferramentas locais do agente — não fazem parte do site
+.gemini/
+
+# Artefatos locais da skill Impeccable (briefs, capturas, mocks, respostas)
+.impeccable/
+
+# Documentação local de produto e design
+PRODUCT.md
+DESIGN.md
+
+# Dependências do build (Tailwind CLI)
+node_modules/
