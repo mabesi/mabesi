@@ -1,4 +1,4 @@
-# Plinio Mabesi
+# Plínio Mabesi
 
 ### Blockchain & Web3 Full-Stack Developer
 
@@ -56,7 +56,7 @@ I combine this Web3 focus with a solid background in **full-stack software devel
   
 [![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=mabesi&theme=radical&hide_border=true&background=0D1117)](https://git.io/streak-stats)
 
-[![Plinio's GitHub Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=mabesi&theme=react-dark&hide_border=true&bg_color=0D1117&color=84CC16&line=FBBF24&point=84CC16)](https://github.com/ashutosh00710/github-readme-activity-graph)
+[![Plínio's GitHub Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=mabesi&theme=react-dark&hide_border=true&bg_color=0D1117&color=84CC16&line=FBBF24&point=84CC16)](https://github.com/ashutosh00710/github-readme-activity-graph)
 
 </div>
 

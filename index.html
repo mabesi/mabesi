@@ -4,51 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plinio Mabesi - Blockchain & Web3 Developer</title>
+    <title>Plínio Mabesi — Blockchain &amp; Web3 Full-Stack Developer</title>
+    <meta name="description"
+        content="Plínio Mabesi — desenvolvedor full-stack especializado em Blockchain e Web3: smart contracts, dApps, automações on-chain e integrações Web2 + Web3.">
+    <meta name="author" content="Plínio Mabesi">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="canonical" href="https://mabesi.dev/">
+    <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <!-- Carrega o Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Configuração do Tailwind para Cores e Fonte Moderna -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'bg-deep-black': '#000000',     // Fundo Principal (Preto Profundo)
-                        'bg-card-dark': '#0F0F0F',      // Fundo do Card (Cinza Ultra Escuro)
-                        'accent-lime': '#84CC16',       // Destaque Primário (Verde Limão Vívido)
-                        'accent-yellow': '#FBBF24',     // Destaque Secundário (Âmbar/Dourado)
-                        'text-light': '#F3F4F6',        // Texto Principal (Quase Branco)
-                        'text-muted': '#A3A3A3',        // Texto Secundário/Muted
-                    },
-                    fontFamily: {
-                        // Fonte clean e moderna
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        // Sombra sutil para dar profundidade aos cards
-                        'custom': '0 4px 15px rgba(0, 0, 0, 0.6)',
-                        'lime-glow': '0 0 10px rgba(132, 204, 22, 0.5)',
-                    },
-                    keyframes: {
-                        pulseEffect: {
-                            '0%, 100%': { 'opacity': '1' },
-                            '50%': { 'opacity': '0.7' },
-                        },
-                    },
-                    animation: {
-                        'pulse-slow': 'pulseEffect 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Carrega a fonte Inter do Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <!-- Ícones Lucide -->
-    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
-    <!-- Custom Styles -->
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Plínio Mabesi">
+    <meta property="og:title" content="Plínio Mabesi — Blockchain &amp; Web3 Full-Stack Developer">
+    <meta property="og:description"
+        content="Desenvolvedor full-stack especializado em Blockchain e Web3: smart contracts, dApps, automações on-chain e integrações Web2 + Web3.">
+    <meta property="og:url" content="https://mabesi.dev/">
+    <meta property="og:image" content="https://mabesi.dev/img/og-mabesi.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Plínio Mabesi — Blockchain &amp; Web3 Full-Stack Developer">
+    <meta name="twitter:description"
+        content="Desenvolvedor full-stack especializado em Blockchain e Web3: smart contracts, dApps, automações on-chain e integrações Web2 + Web3.">
+    <meta name="twitter:image" content="https://mabesi.dev/img/og-mabesi.png">
+
+    <link rel="stylesheet" href="css/tailwind.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -59,7 +42,7 @@
         class="fixed top-0 left-0 w-full z-50 bg-bg-deep-black/80 backdrop-blur-md border-b border-accent-lime/20 transition-all duration-300">
         <div class="content-container flex items-center justify-between h-20">
             <a href="#" class="text-2xl font-black tracking-tighter hover:text-accent-lime transition">
-                PLINIO <span class="text-accent-lime">MABESI</span>
+                PLÍNIO <span class="text-accent-lime">MABESI</span>
             </a>
             <div class="flex items-center space-x-2 md:space-x-6">
                 <a href="#contact-module"
@@ -68,11 +51,11 @@
                     CONTATO
                 </a>
                 <div class="flex space-x-1 md:space-x-2 border-l border-gray-700 pl-2 md:pl-6">
-                    <button id="lang-pt" onclick="changeLanguage('pt')"
+                    <button type="button" id="lang-pt" aria-pressed="true" onclick="changeLanguage('pt')"
                         class="text-xs md:text-sm font-bold text-white transition"><span class="lang-flag"><svg viewBox="0 0 24 18" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="flag-br"><rect width="24" height="18" rx="3"/></clipPath></defs><g clip-path="url(#flag-br)"><rect width="24" height="18" fill="#009C3B"/><path d="M12 2.4 21.6 9 12 15.6 2.4 9z" fill="#FFDF00"/><circle cx="12" cy="9" r="4.2" fill="#002776"/><path d="M7.9 9.8c2.4-1.5 5.8-1.5 8.2 0" fill="none" stroke="#fff" stroke-width="1.15" stroke-linecap="round"/></g><rect x="0.5" y="0.5" width="23" height="17" rx="2.5" fill="none" stroke="rgba(255,255,255,.25)"/></svg></span>
                         PT</button>
                     <span class="text-text-muted">|</span>
-                    <button id="lang-en" onclick="changeLanguage('en')"
+                    <button type="button" id="lang-en" aria-pressed="false" onclick="changeLanguage('en')"
                         class="text-xs md:text-sm font-bold text-text-muted transition"><span
                             class="lang-flag grayscale"><svg viewBox="0 0 24 18" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="flag-us"><rect width="24" height="18" rx="3"/></clipPath></defs><g clip-path="url(#flag-us)"><rect width="24" height="18" fill="#fff"/><g fill="#B22234"><rect y="0" width="24" height="2.57"/><rect y="5.14" width="24" height="2.57"/><rect y="10.28" width="24" height="2.57"/><rect y="15.42" width="24" height="2.58"/></g><rect width="10" height="9.6" fill="#3C3B6E"/><g fill="#fff"><circle cx="2" cy="2" r="0.55"/><circle cx="5" cy="2" r="0.55"/><circle cx="8" cy="2" r="0.55"/><circle cx="3.5" cy="4.4" r="0.55"/><circle cx="6.5" cy="4.4" r="0.55"/><circle cx="2" cy="6.8" r="0.55"/><circle cx="5" cy="6.8" r="0.55"/><circle cx="8" cy="6.8" r="0.55"/></g></g><rect x="0.5" y="0.5" width="23" height="17" rx="2.5" fill="none" stroke="rgba(255,255,255,.25)"/></svg></span> EN</button>
                 </div>
@@ -82,34 +65,34 @@
 
     <!-- FLOATING NAVIGATION MENU (Lateral Direita) -->
     <nav id="floating-menu"
-        class="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden lg:block bg-bg-deep-black/70 backdrop-blur-sm p-2 rounded-l-xl border-y border-l border-accent-lime/30 shadow-custom">
+        class="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden xl:block bg-bg-deep-black/70 backdrop-blur-sm p-2 rounded-l-xl border-y border-l border-accent-lime/30 shadow-custom">
         <a href="#intro-module" class="floating-menu-item group" data-section="intro-module">
             <span data-i18n="menu_home">INÍCIO</span>
-            <i data-lucide="user" class="w-5 h-5 group-hover:text-accent-yellow"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 group-hover:text-accent-yellow"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </a>
         <a href="#skills-module" class="floating-menu-item group" data-section="skills-module">
             <span data-i18n="menu_skills">SKILLS</span>
-            <i data-lucide="cpu" class="w-5 h-5 group-hover:text-accent-yellow"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 group-hover:text-accent-yellow"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
         </a>
         <a href="#experience-module" class="floating-menu-item group" data-section="experience-module">
             <span data-i18n="menu_experience">EXPERIÊNCIA</span>
-            <i data-lucide="briefcase" class="w-5 h-5 group-hover:text-accent-yellow"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 group-hover:text-accent-yellow"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
         </a>
         <a href="#education-module" class="floating-menu-item group" data-section="education-module">
             <span data-i18n="menu_education">FORMAÇÃO</span>
-            <i data-lucide="graduation-cap" class="w-5 h-5 group-hover:text-accent-yellow"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 group-hover:text-accent-yellow"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
         </a>
         <a href="#projects-module" class="floating-menu-item group" data-section="projects-module">
             <span data-i18n="menu_projects">PROJETOS</span>
-            <i data-lucide="code-2" class="w-5 h-5 group-hover:text-accent-yellow"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 group-hover:text-accent-yellow"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
         </a>
         <a href="#events-module" class="floating-menu-item group" data-section="events-module">
             <span data-i18n="menu_events">EVENTOS</span>
-            <i data-lucide="calendar" class="w-5 h-5 group-hover:text-accent-yellow"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 group-hover:text-accent-yellow"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
         </a>
         <a href="#contact-module" class="floating-menu-item group" data-section="contact-module">
             <span data-i18n="menu_contact">CONTATO</span>
-            <i data-lucide="mail" class="w-5 h-5 group-hover:text-accent-yellow"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 group-hover:text-accent-yellow"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </a>
     </nav>
 
@@ -121,9 +104,8 @@
                 class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-accent-lime/30 shadow-[0_0_40px_rgba(132,204,22,0.3)] relative group">
                 <div class="absolute inset-0 bg-accent-lime/10 group-hover:bg-transparent transition duration-500">
                 </div>
-                <img src="img/profile_img.png" alt="Plinio Mabesi"
-                    class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
-                    onerror="this.onerror=null; this.src='https://placehold.co/480x480/0F0F0F/A3A3A3?text=FOTO';" />
+                <img src="img/profile_img.webp" alt="Plínio Mabesi" width="350" height="343" fetchpriority="high"
+                    class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" />
             </div>
 
             <!-- Info -->
@@ -202,30 +184,30 @@
                 <div class="data-card p-8 hover:border-accent-lime/50 transition duration-300">
                     <h3 class="text-xl font-bold text-accent-lime mb-6 flex items-center gap-3"
                         data-i18n="skill_blockchain">
-                        <i data-lucide="blocks" class="w-6 h-6"></i> Blockchain & Smart Contracts
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-6 h-6"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></svg> Blockchain & Smart Contracts
                     </h3>
                     <ul class="space-y-3 text-text-muted">
-                        <li class="flex items-center gap-3"><img src="img/solidity.png"
+                        <li class="flex items-center gap-3"><img alt="" width="24" height="24" loading="lazy" decoding="async" src="img/solidity.webp"
                                 class="w-6 h-6 object-contain" /> Solidity, Ethers.js</li>
-                        <li class="flex items-center gap-3"><img src="img/hardhat.png" class="w-6 h-6 object-contain" />
+                        <li class="flex items-center gap-3"><img alt="" width="24" height="24" loading="lazy" decoding="async" src="img/hardhat.webp" class="w-6 h-6 object-contain" />
                             Hardhat, OpenZeppelin</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle"
-                                class="w-5 h-5 text-accent-yellow"></i> Gas Optimization, Testing</li>
+                        <li class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                class="w-5 h-5 text-accent-yellow"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> Gas Optimization, Testing</li>
                     </ul>
                 </div>
 
                 <!-- Web3 -->
                 <div class="data-card p-8 hover:border-accent-lime/50 transition duration-300">
                     <h3 class="text-xl font-bold text-accent-lime mb-6 flex items-center gap-3" data-i18n="skill_web3">
-                        <i data-lucide="globe" class="w-6 h-6"></i> Web3 Development
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-6 h-6"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Web3 Development
                     </h3>
                     <ul class="space-y-3 text-text-muted">
-                        <li class="flex items-center gap-3"><i data-lucide="wallet"
-                                class="w-5 h-5 text-accent-yellow"></i> dApps, Wallet Integration</li>
-                        <li class="flex items-center gap-3"><i data-lucide="radio"
-                                class="w-5 h-5 text-accent-yellow"></i> Event Listeners</li>
-                        <li class="flex items-center gap-3"><i data-lucide="coins"
-                                class="w-5 h-5 text-accent-yellow"></i> Token/NFT Mechanics</li>
+                        <li class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                class="w-5 h-5 text-accent-yellow"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg> dApps, Wallet Integration</li>
+                        <li class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                class="w-5 h-5 text-accent-yellow"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg> Event Listeners</li>
+                        <li class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                class="w-5 h-5 text-accent-yellow"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> Token/NFT Mechanics</li>
                     </ul>
                 </div>
 
@@ -233,14 +215,14 @@
                 <div class="data-card p-8 hover:border-accent-lime/50 transition duration-300">
                     <h3 class="text-xl font-bold text-accent-lime mb-6 flex items-center gap-3"
                         data-i18n="skill_fullstack">
-                        <i data-lucide="layers" class="w-6 h-6"></i> Full-Stack JavaScript
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-6 h-6"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg> Full-Stack JavaScript
                     </h3>
                     <ul class="space-y-3 text-text-muted">
-                        <li class="flex items-center gap-3"><img src="img/react.png" class="w-6 h-6 object-contain" />
+                        <li class="flex items-center gap-3"><img alt="" width="24" height="24" loading="lazy" decoding="async" src="img/react.webp" class="w-6 h-6 object-contain" />
                             React, React Native (Expo)</li>
-                        <li class="flex items-center gap-3"><img src="img/node.png" class="w-6 h-6 object-contain" />
+                        <li class="flex items-center gap-3"><img alt="" width="24" height="24" loading="lazy" decoding="async" src="img/node.webp" class="w-6 h-6 object-contain" />
                             Node.js, Firebase</li>
-                        <li class="flex items-center gap-3"><img src="img/ts.png" class="w-6 h-6 object-contain" />
+                        <li class="flex items-center gap-3"><img alt="" width="24" height="24" loading="lazy" decoding="async" src="img/ts.webp" class="w-6 h-6 object-contain" />
                             TypeScript, REST APIs</li>
                     </ul>
                 </div>
@@ -262,13 +244,12 @@
             <div class="space-y-8">
                 <!-- Exp 1 -->
                 <div class="data-card p-8 border-l-4 border-l-accent-lime relative overflow-hidden group">
-                    <i data-lucide="code"
-                        class="absolute -top-4 -right-4 w-32 h-32 text-accent-lime/5 transform rotate-12 group-hover:scale-110 group-hover:rotate-0 transition duration-500"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                        class="absolute -top-4 -right-4 w-32 h-32 text-accent-lime/5 transform rotate-12 group-hover:scale-110 group-hover:rotate-0 transition duration-500"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                     <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
                         <h3 class="text-2xl font-bold text-accent-lime" data-i18n="exp_1_role">Blockchain / Web3
                             Full-Stack Developer</h3>
-                        <span class="text-accent-yellow font-bold flex items-center gap-2 mt-2 md:mt-0"><i
-                                data-lucide="calendar" class="w-4 h-4"></i> Nov 2025 - Present</span>
+                        <span class="text-accent-yellow font-bold flex items-center gap-2 mt-2 md:mt-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Nov 2025 - Present</span>
                     </div>
                     <p class="text-xl font-bold text-white mb-4" data-i18n="exp_1_company">Self-Employed</p>
                     <p class="text-text-muted" data-i18n="exp_1_desc">Desenvolvimento independente de projetos
@@ -278,13 +259,12 @@
 
                 <!-- Exp 2 -->
                 <div class="data-card p-8 border-l-4 border-l-accent-lime relative overflow-hidden group">
-                    <i data-lucide="radio-tower"
-                        class="absolute -top-4 -right-4 w-32 h-32 text-accent-lime/5 transform rotate-12 group-hover:scale-110 group-hover:rotate-0 transition duration-500"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                        class="absolute -top-4 -right-4 w-32 h-32 text-accent-lime/5 transform rotate-12 group-hover:scale-110 group-hover:rotate-0 transition duration-500"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></svg>
                     <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
                         <h3 class="text-2xl font-bold text-accent-lime" data-i18n="exp_2_role">Especialista em
                             Comunicações de Dados</h3>
-                        <span class="text-accent-yellow font-bold flex items-center gap-2 mt-2 md:mt-0"><i
-                                data-lucide="calendar" class="w-4 h-4"></i> Jan 2019 - Nov 2025</span>
+                        <span class="text-accent-yellow font-bold flex items-center gap-2 mt-2 md:mt-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Jan 2019 - Nov 2025</span>
                     </div>
                     <p class="text-xl font-bold text-white mb-4" data-i18n="exp_2_company">Força Aérea Brasileira - FAB
                     </p>
@@ -294,13 +274,12 @@
 
                 <!-- Exp 3 -->
                 <div class="data-card p-8 border-l-4 border-l-accent-lime relative overflow-hidden group">
-                    <i data-lucide="server"
-                        class="absolute -top-4 -right-4 w-32 h-32 text-accent-lime/5 transform rotate-12 group-hover:scale-110 group-hover:rotate-0 transition duration-500"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                        class="absolute -top-4 -right-4 w-32 h-32 text-accent-lime/5 transform rotate-12 group-hover:scale-110 group-hover:rotate-0 transition duration-500"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
                     <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
                         <h3 class="text-2xl font-bold text-accent-lime" data-i18n="exp_3_role">Administrador de Rede
                         </h3>
-                        <span class="text-accent-yellow font-bold flex items-center gap-2 mt-2 md:mt-0"><i
-                                data-lucide="calendar" class="w-4 h-4"></i> Jan 2009 - 2018</span>
+                        <span class="text-accent-yellow font-bold flex items-center gap-2 mt-2 md:mt-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Jan 2009 - 2018</span>
                     </div>
                     <p class="text-xl font-bold text-white mb-4" data-i18n="exp_3_company">Força Aérea Brasileira - FAB
                     </p>
@@ -353,13 +332,13 @@
                     <h3 class="text-xl font-bold text-accent-yellow mb-4" data-i18n="cert_title">Certificações / Cursos
                         de Extensão</h3>
                     <ul class="space-y-2 text-text-muted text-sm">
-                        <li class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-accent-lime"></i>
+                        <li class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-accent-lime"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
                             Web23 Developer (Web2, Web3 & Blockchain) (LuizTools)</li>
-                        <li class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-accent-lime"></i>
+                        <li class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-accent-lime"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
                             Linux Specialist (3Way Networks)</li>
-                        <li class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-accent-lime"></i>
+                        <li class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-accent-lime"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
                             Network Administrator Windows/Linux (AF Sistemas)</li>
-                        <li class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-accent-lime"></i>
+                        <li class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-accent-lime"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
                             Java Desktop/Web Developer (UEG)</li>
                     </ul>
                 </div>
@@ -384,8 +363,7 @@
                 <!-- Projeto 6: VIEW ALL -->
                 <a href="https://apps.mabesi.dev" target="_blank"
                     class="data-card group overflow-hidden flex flex-col items-center justify-center p-6 border-2 border-dashed border-accent-lime/30 hover:border-accent-lime hover:bg-accent-lime/10 transition cursor-pointer">
-                    <div class="p-4 bg-accent-lime/20 rounded-full mb-4 group-hover:scale-110 transition"><i
-                            data-lucide="layout-grid" class="w-10 h-10 text-accent-lime"></i></div>
+                    <div class="p-4 bg-accent-lime/20 rounded-full mb-4 group-hover:scale-110 transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-10 h-10 text-accent-lime"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></div>
                     <h3 class="text-xl font-bold text-accent-lime mb-2" data-i18n="proj_view_all">VER TODOS OS PROJETOS
                     </h3>
                     <p class="text-text-muted text-sm text-center" data-i18n="proj_view_all_desc">Acesse o portfólio
@@ -412,7 +390,7 @@
                     class="data-card p-6 flex flex-col items-center text-center hover:border-accent-lime/50 transition duration-300 group">
                     <div
                         class="w-16 h-16 bg-accent-lime/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-accent-lime/20 transition">
-                        <i data-lucide="calendar-check" class="w-8 h-8 text-accent-lime"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-8 h-8 text-accent-lime"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
                     </div>
                     <h3 class="text-lg font-bold text-text-light mb-2">Blockchain.RIO 2024</h3>
                     <p class="text-text-muted text-sm mb-4" data-i18n="event_1_desc">Terceira edição do maior evento de
@@ -426,7 +404,7 @@
                     class="data-card p-6 flex flex-col items-center text-center hover:border-accent-lime/50 transition duration-300 group">
                     <div
                         class="w-16 h-16 bg-accent-lime/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-accent-lime/20 transition">
-                        <i data-lucide="users" class="w-8 h-8 text-accent-lime"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-8 h-8 text-accent-lime"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
                     <h3 class="text-lg font-bold text-text-light mb-2">Blockchain.RIO 2025</h3>
                     <p class="text-text-muted text-sm mb-4" data-i18n="event_2_desc">Edição ampliada do maior encontro
@@ -440,7 +418,7 @@
                     class="data-card p-6 flex flex-col items-center text-center hover:border-accent-lime/50 transition duration-300 group">
                     <div
                         class="w-16 h-16 bg-accent-lime/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-accent-lime/20 transition">
-                        <i data-lucide="code" class="w-8 h-8 text-accent-lime"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-8 h-8 text-accent-lime"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                     </div>
                     <h3 class="text-lg font-bold text-text-light mb-2">ETH Latam 2025</h3>
                     <p class="text-text-muted text-sm mb-4" data-i18n="event_3_desc">Principal conferência de Ethereum
@@ -463,22 +441,23 @@
         <div class="content-container w-full max-w-2xl p-8 md:p-10 data-card text-center">
             <h2
                 class="text-3xl md:text-4xl font-bold text-accent-yellow mb-8 flex items-center justify-center space-x-3">
-                <i data-lucide="mail" class="w-8 h-8 text-accent-lime"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-8 h-8 text-accent-lime"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 <span data-i18n="contact_title">Entre em Contato</span>
             </h2>
             <p class="text-text-muted mb-8" data-i18n="contact_subtitle">Preencha o formulário abaixo para iniciar uma
                 conversa.</p>
-            <form action="https://formspree.io/f/xjknrpak" method="POST" class="space-y-4 text-left">
+            <form id="contact-form" action="https://formspree.io/f/xjknrpak" method="POST" class="space-y-4 text-left">
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
                 <div>
                     <label for="c_name" class="block text-sm font-medium text-text-muted mb-1"
                         data-i18n="form_name">Nome</label>
-                    <input type="text" id="c_name" name="name" required
+                    <input type="text" id="c_name" name="name" autocomplete="name" required
                         class="w-full px-4 py-3 bg-bg-deep-black border border-accent-lime/50 focus:ring-accent-lime focus:border-accent-lime text-text-light placeholder-text-muted rounded-lg">
                 </div>
                 <div>
                     <label for="c_email" class="block text-sm font-medium text-text-muted mb-1"
                         data-i18n="form_email">Email</label>
-                    <input type="email" id="c_email" name="email" required
+                    <input type="email" id="c_email" name="email" autocomplete="email" required
                         class="w-full px-4 py-3 bg-bg-deep-black border border-accent-lime/50 focus:ring-accent-lime focus:border-accent-lime text-text-light placeholder-text-muted rounded-lg">
                 </div>
                 <div>
@@ -489,13 +468,11 @@
                 </div>
                 <button type="submit" id="submit-button"
                     class="px-6 py-3 bg-accent-lime text-bg-deep-black font-bold rounded-lg hover:bg-accent-lime/80 transition duration-300 shadow-xl shadow-accent-lime/30 w-full flex items-center justify-center space-x-2 text-lg mt-6">
-                    <i data-lucide="send" class="w-6 h-6"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-6 h-6"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
                     <span data-i18n="form_submit">ENVIAR MENSAGEM</span>
                 </button>
             </form>
-            <div id="form-message"
-                class="mt-8 p-4 text-center font-bold text-base bg-accent-yellow/20 text-accent-yellow border border-accent-yellow hidden rounded-lg">
-            </div>
+            <div id="form-message" class="form-status hidden" role="status" aria-live="polite"></div>
         </div>
     </section>
 

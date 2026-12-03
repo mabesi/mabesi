@@ -1,10 +1,8 @@
-// Inicializa os ícones Lucide
-lucide.createIcons();
-
 // --- MULTILINGUAL SUPPORT ---
 const translations = {
     pt: {
-        header_title: "PLINIO MABESI | DEV PORTFOLIO",
+        header_title: "PLÍNIO MABESI | DEV PORTFOLIO",
+        doc_title: "Plínio Mabesi — Blockchain & Web3 Full-Stack Developer",
         nav_contact: "CONTATO",
         menu_home: "INÍCIO",
         menu_skills: "SKILLS",
@@ -60,10 +58,13 @@ const translations = {
         form_message: "Mensagem",
         form_submit: "ENVIAR MENSAGEM",
         form_success: "[SUCCESS] Mensagem enviada com sucesso.",
+        form_error: "Não foi possível enviar agora. Tente novamente ou escreva para mabesiapps@gmail.com.",
+        projects_error: "Não foi possível carregar os projetos agora. Veja todos em apps.mabesi.dev.",
         form_processing: "PROCESSANDO..."
     },
     en: {
-        header_title: "PLINIO MABESI | DEV PORTFOLIO",
+        header_title: "PLÍNIO MABESI | DEV PORTFOLIO",
+        doc_title: "Plínio Mabesi — Blockchain & Web3 Full-Stack Developer",
         nav_contact: "CONTACT",
         menu_home: "HOME",
         menu_skills: "SKILLS",
@@ -119,28 +120,41 @@ const translations = {
         form_message: "Message",
         form_submit: "SEND MESSAGE",
         form_success: "[SUCCESS] Message sent successfully.",
+        form_error: "Could not send right now. Try again or email mabesiapps@gmail.com.",
+        projects_error: "Could not load the projects right now. See all of them at apps.mabesi.dev.",
         form_processing: "PROCESSING..."
     }
 };
 
 let currentLang = 'pt';
+const LANG_STORAGE_KEY = 'mabesi-lang';
 
 function changeLanguage(lang) {
     currentLang = lang;
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.title = translations[lang].doc_title;
+
     document.querySelectorAll('[data-i18n]').forEach(element => {
         const key = element.getAttribute('data-i18n');
         if (translations[lang][key]) {
             element.textContent = translations[lang][key];
         }
     });
-    // Persist preference
-    localStorage.setItem('preferredLang', lang);
 
-    // Update language button styles
+    // Persist preference (mesma chave usada em apps.mabesi.dev)
+    try {
+        localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch (error) {
+        /* storage indisponível: o idioma vale só para esta visita */
+    }
+
     updateLanguageButtons(lang);
 
     // Re-render project cards with new language
     renderFeaturedProjects();
+
+    const projectsError = document.getElementById('projects-error');
+    if (projectsError) projectsError.textContent = translations[lang].projects_error;
 }
 
 // Update language buttons visual state
@@ -149,6 +163,9 @@ function updateLanguageButtons(lang) {
     const enBtn = document.getElementById('lang-en');
 
     if (ptBtn && enBtn) {
+        ptBtn.setAttribute('aria-pressed', String(lang === 'pt'));
+        enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+
         const ptFlag = ptBtn.querySelector('.lang-flag');
         const enFlag = enBtn.querySelector('.lang-flag');
 
@@ -178,39 +195,74 @@ function updateLanguageButtons(lang) {
 
 // Load saved language or default to PT
 document.addEventListener('DOMContentLoaded', () => {
-    const savedLang = localStorage.getItem('preferredLang') || 'pt';
+    let savedLang = 'pt';
+    try {
+        savedLang = localStorage.getItem(LANG_STORAGE_KEY) || localStorage.getItem('preferredLang') || 'pt';
+    } catch (error) {
+        savedLang = 'pt';
+    }
     changeLanguage(savedLang);
 });
 
 // --- FORM HANDLING ---
 const contactForm = document.getElementById('contact-form');
+const formMessage = document.getElementById('form-message');
+const submitButton = document.getElementById('submit-button');
+const sendIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-6 h-6"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>';
+const spinnerIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-6 h-6 animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+
+function setSubmitState(isLoading) {
+    if (!submitButton) return;
+    submitButton.disabled = isLoading;
+    submitButton.innerHTML = isLoading
+        ? `${spinnerIcon} <span>${translations[currentLang].form_processing}</span>`
+        : `${sendIcon} <span data-i18n="form_submit">${translations[currentLang].form_submit}</span>`;
+}
+
+function showFormStatus(text, isError) {
+    if (!formMessage) return;
+    formMessage.textContent = text;
+    formMessage.classList.toggle('form-status--error', Boolean(isError));
+    formMessage.classList.remove('hidden');
+    clearTimeout(showFormStatus.timer);
+    showFormStatus.timer = setTimeout(() => formMessage.classList.add('hidden'), 8000);
+}
+
 if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const submitButton = document.getElementById('submit-button');
-        const formMessage = document.getElementById('form-message');
-        const processingText = translations[currentLang].form_processing;
-        const successText = translations[currentLang].form_success;
+    contactForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        setSubmitState(true);
+        if (formMessage) formMessage.classList.add('hidden');
 
-        submitButton.disabled = true;
-        submitButton.innerHTML = `<i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i> ${processingText}`;
-        lucide.createIcons();
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { Accept: 'application/json' }
+            });
 
-        setTimeout(() => {
-            submitButton.disabled = false;
-            submitButton.innerHTML = `<i data-lucide="send" class="w-6 h-6"></i> <span>${translations[currentLang].form_submit}</span>`;
-            lucide.createIcons();
+            if (!response.ok) throw new Error('HTTP ' + response.status);
 
             const txID = 'MSG-' + Math.random().toString(36).substring(2, 6).toUpperCase();
-            formMessage.classList.remove('hidden');
-            formMessage.textContent = `${successText} ID: ${txID}.`;
+            showFormStatus(`${translations[currentLang].form_success} ID: ${txID}.`, false);
             contactForm.reset();
-
-            setTimeout(() => {
-                formMessage.classList.add('hidden');
-            }, 7000);
-        }, 2000);
+        } catch (error) {
+            console.error('Form error:', error);
+            showFormStatus(translations[currentLang].form_error, true);
+        } finally {
+            setSubmitState(false);
+        }
     });
+}
+
+// Fallback local para a foto de perfil
+const portrait = document.querySelector('#intro-module img');
+if (portrait) {
+    portrait.addEventListener('error', function () {
+        portrait.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="350" height="343"><rect width="350" height="343" fill="#0F0F0F"/><text x="50%" y="56%" fill="#84CC16" font-family="Inter, sans-serif" font-size="96" font-weight="900" text-anchor="middle">PM</text></svg>'
+        );
+    }, { once: true });
 }
 
 // --- SCROLL & NAV ---
@@ -383,8 +435,20 @@ async function loadFeaturedProjects() {
 
     } catch (error) {
         console.error('Error loading featured projects:', error);
-        // Keep the page as-is if API fails
+        showProjectsError();
     }
+}
+
+// Aviso honesto quando o feed falha (o card "ver todos" continua na página)
+function showProjectsError() {
+    const grid = document.getElementById('featured-projects-grid');
+    if (!grid || document.getElementById('projects-error')) return;
+
+    const note = document.createElement('p');
+    note.id = 'projects-error';
+    note.className = 'text-text-muted text-sm md:col-span-2 lg:col-span-3';
+    note.textContent = translations[currentLang].projects_error;
+    grid.insertBefore(note, grid.firstChild);
 }
 
 // Render featured projects with current language
@@ -392,7 +456,6 @@ function renderFeaturedProjects() {
     if (!projectsData) return;
 
     const featuredProjects = projectsData.projects.filter(p => p.featured).slice(0, 5);
-    const currentLang = localStorage.getItem('preferredLang') || 'pt';
 
     // Get the grid container
     const grid = document.getElementById('featured-projects-grid');
@@ -413,8 +476,6 @@ function renderFeaturedProjects() {
         grid.insertBefore(cardElement, viewAllCard);
     });
 
-    // Reinitialize Lucide icons for the new content
-    lucide.createIcons();
 }
 
 // Load projects when page loads

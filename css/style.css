@@ -1,3 +1,11 @@
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/inter-var-latin.woff2') format('woff2');
+}
+
 /* Estilos Globais */
 body {
     font-family: 'Inter', sans-serif;
@@ -318,4 +326,49 @@ body {
     width: 20px;
     height: 15px;
     border-radius: 2px;
+}
+
+/* Acessibilidade e preferências do usuário */
+:focus-visible {
+    outline: 2px solid #84CC16;
+    outline-offset: 3px;
+}
+
+/* Gutter à direita: o menu flutuante (162px) deixa de cobrir o conteúdo */
+@media (min-width: 1280px) {
+    .content-container {
+        max-width: min(1200px, calc(100vw - 360px));
+    }
+}
+
+/* Feedback do formulário (sucesso/erro) */
+.form-status {
+    margin-top: 2rem;
+    padding: 1rem;
+    text-align: center;
+    font-weight: 700;
+    border-radius: 0.5rem;
+    background: rgba(251, 191, 36, 0.2);
+    border: 1px solid #FBBF24;
+    color: #FBBF24;
+}
+
+.form-status--error {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: #F87171;
+    color: #F87171;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
