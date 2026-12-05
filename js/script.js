@@ -562,6 +562,8 @@ function renderFeaturedProjects() {
         grid.insertBefore(cardElement, viewAllCard);
     });
 
+    // Mantém o idioma nos links recém-renderizados
+    syncCrossSiteLanguage();
 }
 
 // Load projects when page loads
